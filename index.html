@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To - be - done</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #26352f;
+      --muted: #718078;
+      --green: #527c64;
+      --pale: #edf4ee;
+      --line: #e6ece7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 48px 18px;
+      display: grid;
+      place-items: center;
+      background: #f4f7f3;
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .todo-card {
+      width: min(100%, 540px);
+      padding: 42px 44px 24px;
+      border: 1px solid #e8eee8;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 16px 45px rgba(42, 64, 48, 0.08);
+    }
+    .page-header { text-align: center; }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 8vw, 3.1rem);
+      font-weight: 600;
+      letter-spacing: -.04em;
+    }
+    .intro {
+      margin: 12px auto 32px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .tasks h2 { margin: 0 0 12px; font-size: 1rem; }
+    .task-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    .task-list li { border-bottom: 1px solid var(--line); }
+    .task {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      cursor: pointer;
+      color: #3c4a42;
+    }
+    .task input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+    .checkmark {
+      width: 21px;
+      height: 21px;
+      flex: 0 0 21px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid #bac8bd;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .checkmark::after {
+      content: "✓";
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      opacity: 0;
+    }
+    .task input:checked + .checkmark {
+      border-color: var(--green);
+      background: var(--green);
+    }
+    .task input:checked + .checkmark::after { opacity: 1; }
+    .task input:checked ~ .task-text {
+      color: #98a39b;
+      text-decoration: line-through;
+    }
+    .task input:focus-visible + .checkmark {
+      outline: 3px solid #b8d1be;
+      outline-offset: 3px;
+    }
+    footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    footer p {
+      margin: 0;
+      color: var(--muted);
+      font-family: Georgia, serif;
+      font-size: .9rem;
+    }
+    @media (max-width: 480px) {
+      body { padding: 22px 14px; }
+      .todo-card { padding: 32px 22px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="todo-card">
+    <header class="page-header">
+      <p class="eyebrow">A little progress, every day</p>
+      <h1>To - be - done</h1>
+      <p class="intro">Write down what matters today. Tick a box when it is done.</p>
+    </header>
+    <section class="tasks" aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading">Today's tasks</h2>
+      <ul class="task-list">
+        <li><label class="task"><input type="checkbox"><span class="checkmark" aria-hidden="true"></span><span class="task-text">Make the bed</span></label></li>
+        <li><label class="task"><input type="checkbox"><span class="checkmark" aria-hidden="true"></span><span class="task-text">Finish my class notes</span></label></li>
+        <li><label class="task"><input type="checkbox"><span class="checkmark" aria-hidden="true"></span><span class="task-text">Go for a short walk</span></label></li>
+        <li><label class="task"><input type="checkbox"><span class="checkmark" aria-hidden="true"></span><span class="task-text">Call a friend</span></label></li>
+        <li><label class="task"><input type="checkbox"><span class="checkmark" aria-hidden="true"></span><span class="task-text">Plan tomorrow</span></label></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
